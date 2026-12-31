@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c0d0f" />
+    <title>Nasty Roleplay · Radio</title>
+    <link rel="icon" href="/192.png" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="/192.png" width="36" alt="" />
+      <b class="brand">NASTY <span>ROLEPLAY</span></b>
+      <span class="edition">RADIO</span>
+      <div class="grow"></div>
+      <small id="status">Sin conexión</small>
+      <button
+        id="quickMute"
+        hidden
+        data-i="Mic"
+        title="Apagar el micrófono automático"
+        aria-label="Apagar el micrófono automático"
+      ></button>
+      <button id="install" hidden data-i="Download">Instalar</button>
+      <button id="float" data-i="PictureInPicture2" title="Ventana flotante">
+        <em>Flotante</em>
+      </button>
+      <button
+        id="settings"
+        title="Ajustes de audio"
+        data-i="Settings"
+        aria-label="Ajustes de audio"
+      ></button>
+    </header>
+    <main data-tab="radio">
+      <aside class="sidebar">
+        <div class="line heading">
+          <h3 data-i="RadioTower">Departamentos</h3>
+          <button
+            id="add"
+            hidden
+            title="Crear departamento"
+            data-i="Plus"
+          ></button>
+        </div>
+        <label class="field filter" data-i="Search">
+          <input
+            type="search"
+            id="search"
+            autocomplete="off"
+            aria-label="Buscar departamento o radio"
+            placeholder="Buscar radio…"
+          />
+        </label>
+        <div id="rooms"></div>
+        <footer>
+          <div id="profile"></div>
+          <button id="leave" title="Desconectar" data-i="LogOut"></button>
+        </footer>
+      </aside>
+      <section>
+        <article>
+          <div class="line station">
+            <label id="code">RADIO</label>
+            <button
+              id="edit"
+              hidden
+              title="Configurar radio"
+              data-i="Pencil"
+            ></button>
+            <span class="grow"></span>
+            <span id="air" role="status">EN ESPERA</span>
+          </div>
+          <h1 id="title">Radio</h1>
+          <div id="incident" hidden></div>
+          <div class="dial">
+            <div class="wave" aria-hidden="true"></div>
+            <div class="ring">
+              <button
+                id="ptt"
+                aria-label="Activar micrófono"
+                data-i="Mic"
+              ></button>
+            </div>
+            <div class="wave" aria-hidden="true"></div>
+          </div>
+          <strong id="action">Activar micrófono</strong>
+          <small id="hint">Permite el acceso para transmitir</small>
+          <div class="modes" role="group" aria-label="Modo de transmisión">
+            <button id="manual" data-i="MousePointerClick" aria-pressed="true">
+              Pulsar para hablar
+            </button>
+            <button id="auto" data-i="AudioLines" aria-pressed="false">
+              Por voz
+            </button>
+          </div>
+        </article>
+        <div class="crew">
+          <div class="line heading">
+            <h3 data-i="Users">En la radio <span id="count"></span></h3>
+            <button id="sound" data-i="Headphones" aria-pressed="true">
+              Audio activo
+            </button>
+          </div>
+          <div id="people"></div>
+        </div>
+      </section>
+      <aside id="chat">
+        <div class="line heading">
+          <h3 data-i="MessageSquare">Chat de radio</h3>
+          <span id="chatId"></span>
+        </div>
+        <div id="messages" role="log" aria-label="Mensajes de radio"></div>
+        <form id="send">
+          <input
+            id="body"
+            placeholder="Escribe un mensaje…"
+            aria-label="Mensaje"
+            maxlength="500"
+            autocomplete="off"
+            required
+          />
+          <button title="Enviar" data-i="Send"></button>
+        </form>
+      </aside>
+    </main>
+    <nav>
+      <button data-tab="rooms" data-i="Menu">Canales</button>
+      <button data-tab="radio" data-i="Radio">Radio</button>
+      <button data-tab="chat" data-i="MessageSquare">Chat</button>
+    </nav>
+    <dialog id="login" aria-labelledby="accessTitle">
+      <div class="poster" aria-hidden="true">
+        <div class="posterTitle">RADIO<span></span></div>
+        <div class="posterBase">
+          <span data-i="RadioTower">SAN ANDREAS</span><span>V.2.3</span>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="mast">
+          <img src="/192.png" width="42" alt="" />
+          <b class="brand">NASTY <span>ROLEPLAY</span></b>
+        </div>
+        <form id="connect">
+          <h2 id="accessTitle">Acceso a la radio</h2>
+          <p id="accessHint">Usa el nombre y apellido de tu personaje.</p>
+          <label
+            >Nombre IC
+            <span class="field" data-i="UserRound"
+              ><input
+                id="name"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="28"
+                required
+                placeholder="Carlos_Rojas"
+            /></span>
+          </label>
+          <label
+            >Clave de acceso
+            <span class="field" data-i="KeyRound"
+              ><input
+                id="key"
+                type="password"
+                maxlength="128"
+                autocomplete="current-password"
+                required
+                placeholder="Escribe tu clave"
+            /></span>
+          </label>
+          <p id="error" role="alert"></p>
+          <button class="primary" data-i="ArrowRight">Entrar a la radio</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="modal">
+      <button id="close" title="Cerrar" data-i="X"></button>
+      <div id="content"></div>
+    </dialog>
+    <output hidden></output>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "centralvoz",
+  "productName": "CentralVoz",
+  "version": "2.3.1",
+  "description": "Nasty Roleplay · Radio de emergencias",
+  "author": "Nasty Roleplay",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "electron-builder --win nsis --x64",
+    "build:signed": "electron-builder --win nsis --x64 --config.win.signExecutable=true --config.forceCodeSigning=true"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.centralvoz.radio",
+    "asar": true,
+    "asarUnpack": ["**/*.node"],
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "ptt.cjs",
+      {
+        "from": "../public",
+        "to": "ui",
+        "filter": [
+          "*.html",
+          "*.css",
+          "*.js",
+          "*.wav",
+          "*.woff2",
+          "*.png",
+          "*.svg",
+          "*.webmanifest"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "central.ico",
+      "signExecutable": false,
+      "artifactName": "CentralVoz-Instalar.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Nasty Roleplay - Radio"
+    }
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.8":"11.0.28",
+    "semver@>=7 <7.8.6":"7.8.6",
+    "tar@<=8.0.1":"8.2.2"
+  },
+  "dependencies": {
+    "koffi": "3.5.1"
+  }
+}
