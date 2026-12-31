@@ -18,7 +18,7 @@ const ptt = require('./ptt.cjs')(
 )
 const fs = require('node:fs')
 const path = require('node:path')
-const origin = 'https://radio-ejemplo.cuenta.workers.dev'
+const origin = 'https://centralvoz-b74d19.entral-oz.workers.dev'
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',

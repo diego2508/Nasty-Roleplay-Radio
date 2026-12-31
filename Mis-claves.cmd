@@ -21,7 +21,7 @@ powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $c=Get-Conten
 if errorlevel 1 goto mostrar
 if "%ROL%"=="ADMIN" (
   echo Clave privada copiada. En la pagina pulsa Ctrl+A y Ctrl+V en Clave de acceso.
-  start "" "https://radio-ejemplo.cuenta.workers.dev/"
+  start "" "https://centralvoz-b74d19.entral-oz.workers.dev/"
 ) else (
   echo Clave de ACCESO copiada. Compartela solo con tus jugadores.
 )

@@ -1,0 +1,38 @@
+name: Compilar radio
+on:
+  push:
+    branches: [main, revision/compilar-radio]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  instalar:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm ci --prefix escritorio
+      - run: node server.cjs --assets
+      - run: node efectos.cjs
+      - run: node --test voz-test.cjs escritorio/ptt-test.cjs
+      - run: npm run build --prefix escritorio
+      - name: Calcular SHA-256
+        working-directory: escritorio/dist
+        run: |
+          $hash = (Get-FileHash CentralVoz-Instalar.exe -Algorithm SHA256).Hash
+          "$hash  CentralVoz-Instalar.exe" | Set-Content SHA256.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Radio-Windows-x64-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            escritorio/dist/CentralVoz-Instalar.exe
+            escritorio/dist/SHA256.txt
