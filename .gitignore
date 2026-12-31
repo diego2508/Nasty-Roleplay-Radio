@@ -1,0 +1,7 @@
+node_modules/
+privado/
+*.pem
+.wrangler/
+.dev.vars*
+escritorio/dist/
+public/instalador/
