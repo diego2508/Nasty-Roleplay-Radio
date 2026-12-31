@@ -3,4 +3,4 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: microphone=(self), camera=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; connect-src 'self' wss://radio-ejemplo.cuenta.workers.dev; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'self' wss://centralvoz-b74d19.entral-oz.workers.dev; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'
